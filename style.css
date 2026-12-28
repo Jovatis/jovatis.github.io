@@ -1,0 +1,184 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/plex.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(assets/serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{
+  --frame:1268px; --black:#000000; --paper:#f3f1ec; --accent:#ff5028; --line:#363635;
+  --mono:500 11px/1.4 Plex,monospace;
+  --gutter:min(5vw,63.4px); --ease:cubic-bezier(.16,.78,.26,1); --bar:clamp(78px,11svh,105px);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:var(--bar); background:var(--black); color:var(--paper)}
+body,h1,h2,h3,h4,p{margin:0}
+body{max-width:var(--frame); margin-inline:auto; font:400 16px/1.5 Inter,Arial,sans-serif; letter-spacing:-.03em; -webkit-font-smoothing:antialiased}
+::selection{background:var(--accent); color:#000}
+button,a{font:inherit; letter-spacing:inherit; color:inherit; cursor:pointer; padding:0; border:0; background:none; text-decoration:none; -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent); outline-offset:6px}
+svg{display:block; width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.55; flex-shrink:0}
+.defs{display:none}
+em{font-family:Instrument,"Times New Roman",serif; font-weight:400; line-height:1; letter-spacing:-.045em}
+header,.brand,nav,nav a,.langs,.scene-bar,.scene-bar>*,.caption,.controls,.years,footer,footer a,.lab-intro,.write{display:flex; align-items:center}
+header{max-width:var(--frame); margin-inline:auto; height:var(--bar); padding-inline:var(--gutter); position:fixed; inset:0 0 auto; justify-content:space-between; z-index:5; transition:background .3s}
+.scrolled header{background:var(--black)}
+.brand{gap:.35em; font-weight:620; font-size:24px; letter-spacing:-.065em; line-height:1}
+.brand img{width:1.7em; height:auto; transition:transform .65s var(--ease)}
+.brand:hover img{transform:rotate(-180deg)}
+nav{gap:clamp(30px,3.2vw,40.58px); position:absolute; left:50%; transform:translateX(-50%)}
+nav a,.langs button{padding-block:12px}
+nav a,footer a{gap:.35em; font-weight:460; font-size:14px; letter-spacing:-.025em; transition:color .25s}
+nav a:hover,nav a[aria-current],footer a:hover{color:var(--accent)}
+.langs{gap:.5em; font:var(--mono); font-size:13px; color:#92918d}
+.langs button{padding-inline:3px}
+.langs span{color:#71716f}
+.langs button:hover,.langs [aria-pressed=true]{color:white}
+#burger{display:none}
+
+/* The point at the end of the headline anchors the particle scene. */
+.scene{position:relative; isolation:isolate; display:grid; align-items:center; min-height:max(min(100svh,951px),min(52vw,659.36px)); user-select:none; -webkit-user-select:none; touch-action:pan-y pinch-zoom}
+.space,.space canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.space{left:50%; transform:translateX(-50%); width:min(100vw,1860px); z-index:-1; overflow:hidden; background:var(--black)}
+.space::after{content:""; inset:0; position:absolute; background:linear-gradient(0deg,#000000 0%,transparent 14%)}
+#hand{position:absolute; width:min(56vw,710.08px); height:auto; left:53%; top:26%; transform-origin:2.6% 55%; pointer-events:none}
+.opening{padding-left:calc(var(--gutter) + min(1.6vw,20.29px)); margin-top:0; pointer-events:none}
+h1{font-size:min(10.1vw,128.07px); font-weight:445; letter-spacing:-.072em; line-height:1}
+h1>span{display:block; margin-left:-.04em}
+h1 em{display:block; font-size:1.21em; line-height:1; margin-top:.01em; width:fit-content; white-space:nowrap; letter-spacing:-.04em}
+#spark::after{content:".";position:absolute;inset:0}
+#spark{display:inline-block; position:relative; width:.126em; height:.126em; margin-left:.055em; font-size:.86em; color:transparent; vertical-align:baseline; background:var(--accent); border-radius:50%; line-height:0; box-shadow:0 0 .11em #ff4d20aa,0 0 .4em #ff400088,0 0 .9em #ff360044}
+#spark::before{content:""; position:absolute; inset:-230%; background:radial-gradient(closest-side,#ff482c44,transparent); border-radius:50%; animation:pulse 3s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.7); opacity:.5}}
+.opening p{color:#bdbdbb; max-width:24em; font-size:clamp(16px,1.31vw,16.61px); line-height:1.52; letter-spacing:-.027em; margin-top:min(3vw,38.04px); text-wrap:pretty}
+#hand{mask-image:linear-gradient(to left,transparent,#000 24%);}
+.static #disperse{display:none}
+.scene-bar{position:absolute; bottom:min(4.7svh,45px); left:var(--gutter); right:var(--gutter); justify-content:space-between; font:var(--mono); text-transform:uppercase; letter-spacing:.075em}
+.explore{gap:16px}
+.circle{width:46px; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; border:1px solid #ffffff66; transition:background .35s,border-color .35s,color .35s}
+.circle svg{width:43%; height:43%}
+.explore svg{width:18px;height:27px}
+.explore:hover{color:var(--accent)}
+.controls button:hover{background:var(--paper); color:var(--black); border-color:var(--paper)}
+.location{gap:.8em}
+.location svg{width:1.7em; height:1.7em; transform:rotate(-28deg); stroke-width:1.25}
+.slash{color:#979797}
+#disperse{position:absolute; left:50%; transform:translateX(-50%); gap:1em; color:#aaa9a5; min-height:44px; text-transform:inherit; white-space:nowrap; transition:color .25s; touch-action:none}
+#disperse svg{width:2em; height:2em; stroke-width:1.35; color:var(--accent); transition:transform .7s}
+#disperse:hover,.holding #disperse{color:white}
+#disperse:hover svg,.holding #disperse svg{transform:rotate(150deg) scale(1.18)}
+
+/* Chapters */
+.chapter{margin-inline:var(--gutter); padding:clamp(38px,4vw,50.72px) min(1.6vw,20.29px) clamp(90px,10vw,126.8px); border-top:1px solid var(--line)}
+.caption{font:var(--mono); text-transform:uppercase; letter-spacing:.09em; gap:1.25em; margin-bottom:min(5vw,63.4px)}
+.caption span:first-child{color:var(--accent)}
+.caption span:first-child::before{content:'[ '}
+.caption span:first-child::after{content:' ]'}
+.manifest{margin-left:14%}
+.manifest>p,.lab-intro h3{font-size:clamp(47px,5.9vw,74.81px); font-weight:410; line-height:1.02; letter-spacing:-.07em; text-wrap:balance}
+.manifest em,.lab-intro em{color:var(--accent); font-size:1.13em}
+.text{display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:min(5vw,63.4px); max-width:90%}
+.text p,.story p,.lab-intro p,.experiment p,#contact p{font-size:17px; letter-spacing:-.026em; line-height:1.58; color:#bababa}
+.years{justify-content:space-between; position:relative}
+.years::before{content:""; position:absolute; left:0; right:0; height:1px; background:var(--line)}
+.years button{position:relative; background:var(--black); padding:14px min(1.6vw,20.29px); color:#999; font:var(--mono); font-size:clamp(14px,1.14vw,14.46px)}
+.years button:first-child{padding-left:0}
+.years button:last-child{padding-right:0}
+.years button:hover,.years [aria-pressed=true]{color:var(--accent)}
+.chronicle{display:grid; grid-template-columns:52% 43%; gap:5%; align-items:center; margin:min(4vw,50.72px) 0 0}
+#form{width:100%; height:auto; aspect-ratio:1.23; cursor:crosshair; touch-action:pan-y}
+#date{font-size:clamp(72px,9vw,114.12px)}
+.story{min-width:0}
+.story h3{font-size:clamp(25px,2.4vw,30.43px); font-weight:460; letter-spacing:-.045em; margin:.4em 0}
+.story p{max-width:37ch; min-height:8em}
+.controls{gap:12px; margin-top:1.7em}
+.prev svg{transform:rotate(180deg)}
+.lab-intro{justify-content:space-between; margin-bottom:min(5vw,63.4px); gap:30px}
+.lab-intro p{max-width:29ch}
+.experiment{display:grid; grid-template-columns:10% 42% 1fr 9%; align-items:center; padding:min(3vw,38.04px) 0; border-top:1px solid var(--line)}
+.experiment h4{font-size:clamp(36px,4.7vw,59.6px); letter-spacing:-.072em; font-weight:420; transition:color .25s}
+.experiment .glyph{justify-self:start; stroke-width:1.1; color:var(--accent); width:min(4vw,50.72px); height:min(4vw,50.72px)}
+.experiment:hover h4,.experiment:hover .repo,.write:hover{color:var(--accent)}
+.repo{justify-self:end; font:var(--mono); color:#aaa; letter-spacing:.03em}
+#contact{padding-bottom:0}
+#contact p{text-align:center}
+.write{justify-content:center; font-size:min(16vw,202.88px); transition:color .25s; margin:min(1vw,12.68px) 0 min(10vw,126.8px); line-height:.98}
+footer{gap:2em; padding-block:34px; border-top:1px solid var(--line)}
+footer a:last-child{margin-left:auto}
+@media(max-width:980px){
+  .scene{min-height:max(100svh,610px)}
+  .opening p{max-width:39vw}
+  .manifest{margin:0}
+  .text{max-width:none}
+  .chapter{padding-inline:0}
+  .lab-intro{display:block}
+  .lab-intro p{margin-top:24px; max-width:45ch}
+  .chronicle{grid-template-columns:46% 50%; gap:4%}
+  .experiment{grid-template-columns:9% 36% 1fr 11%}
+}
+@media(max-width:760px){
+  :root{--gutter:6vw; --bar:76px}
+  .brand{font-size:22px}
+  .langs{margin-left:auto; margin-right:18px; gap:4px}
+  #burger{display:grid; width:44px; height:44px; align-content:center; justify-items:center; gap:6px; margin-right:-9px}
+  #burger i{width:25px; height:1.5px; background:white; transition:transform .3s}
+  #burger[aria-expanded=true] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+  #burger[aria-expanded=true] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  nav{display:none; inset:100% 0 auto; background:var(--black); transform:none; padding:1em var(--gutter) 2em}
+  nav.open{display:block}
+  header:has(.open){background:var(--black)}
+  nav a{font-size:32px; border-top:1px solid var(--line); padding-block:12px; justify-content:space-between; letter-spacing:-.06em}
+  .scene{align-items:start; min-height:max(100svh,158vw,665px)}
+  .opening{padding:0 var(--gutter); margin-top:max(16svh,105px)}
+  h1{font-size:17.2vw}
+  .opening p{max-width:42vw; font-size:clamp(14px,3.6vw,20px); margin-top:9vw}
+  .scene-bar{bottom:3.7svh; font-size:10px; letter-spacing:.04em}
+  .location{display:none}
+  #disperse{position:static; transform:none; gap:8px; color:#ddd}
+  .explore{gap:10px}
+  .caption{margin-bottom:40px}
+  .manifest>p,.lab-intro h3{font-size:clamp(40px,9.3vw,68px)}
+  .text{grid-template-columns:1fr; margin-top:36px; gap:20px}
+  .chronicle{display:flex; flex-direction:column; gap:10px}
+  #form{width:min(90%,400px)}
+  .story{width:100%; position:relative}
+  .story p{min-height:0; max-width:none}
+  .controls{position:absolute; right:0; top:12px; margin:0}
+  .years button{font-size:clamp(11px,2.9vw,15px); padding-inline:1vw}
+  .experiment{grid-template-columns:16% 1fr auto; padding:24px 0; gap:12px 0}
+  .experiment .glyph{width:34px; height:34px}
+  .experiment p{grid-column:2/4; font-size:16px}
+  .repo{grid-row:1;grid-column:3;font-size:10px}
+  .lab-intro{margin-bottom:36px}
+  #contact p{margin:72px auto 18px}
+  .write{font-size:20vw; margin-bottom:22vw}
+  footer{gap:12px}
+  footer a{font-size:13px}
+}
+@media(max-width:380px){
+  .scene-bar{font-size:9px}
+  .circle{width:39px}
+  .explore{gap:7px}
+  .langs{margin-right:10px}
+  .opening p{max-width:45vw}
+  footer a{font-size:12px}
+}
+@media(min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){
+  .opening{margin-bottom:5vh}
+  h1{font-size:11.5vw}
+  .opening p{max-width:45vw; font-size:clamp(17px,2.1vw,24px)}
+}
+@media(min-width:560px) and (max-width:760px) and (min-aspect-ratio:4/5){
+  .scene{align-items:center; min-height:max(100svh,510px)}
+  .opening{margin-top:0}
+  h1{font-size:10vw}
+  .opening p{font-size:14px; max-width:42vw; margin-top:4vw}
+}
+@media(max-height:560px) and (min-width:560px) and (max-width:1268px){
+  :root{--bar:60px}
+  .scene{min-height:max(100svh,50vw,365px)}
+  h1{font-size:9.2vw}
+  .opening p{margin-top:2vw; font-size:14px}
+  .scene-bar{font-size:10px; bottom:2.5svh}
+  .circle{width:37px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important; animation:none!important}
+}
